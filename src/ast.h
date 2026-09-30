@@ -12,3 +12,11 @@
     3. 당신은 누구인가요?
         저는 프리메이슨입니다.
 */
+
+#ifndef ADD_H
+#define ADD_H               // 함수 지정의 시작점입니다.
+
+int calcAdd(int a, int b);  // add.c 파일 내부에 존재하는 함수입니다.
+                            // 함수를 main에서 include 해와 연산 할 수 있습니다.
+
+#endif                      // 함수 지정의 마지막 지점입니다.

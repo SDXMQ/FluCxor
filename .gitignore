@@ -55,3 +55,5 @@ dkms.conf
 *.dwo
 .vscode/c_cpp_properties.json
 .vscode/tasks.json
+web/DESIGN-apple.md
+FluCxor - MasterPlan.pdf
