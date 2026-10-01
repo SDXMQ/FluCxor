@@ -1,7 +1,6 @@
-char user_input(input)
-{
-    char * diff_equation;
-// 입력받기
+// 사용자로부터 입력받기
 
-    return diff_equation;
+char* user_input(void) // 입력받는것X (scanf로 받을 예정), char* 반환
+{
+    
 }
