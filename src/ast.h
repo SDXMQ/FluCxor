@@ -18,9 +18,9 @@
 #ifndef AST_H
 #define AST_H    
                             // 함수 지정의 시작점입니다.
-int user_input(char[]);     // add.c 파일 내부에 존재하는 함수입니다.
-void do_different(char[]);
-void print_result(char[]);
-void release_memory(void);  
+char* user_input(void);     // add.c 파일 내부에 존재하는 함수입니다.
+char* do_different(const char*);
+void print_result(const char*);
+void release_memory(void); 
 
 #endif                      // 함수 지정의 마지막 지점입니다.
