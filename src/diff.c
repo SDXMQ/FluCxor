@@ -2,7 +2,7 @@
 
 #include "ast.h"
 
-char* do_diff(const char* input_equal)
+char* do_different(const char* input_equal)
 {
     
 }
