@@ -17,10 +17,15 @@
 // 모든 함수에서 1개의 함수만으로 반환되게 해주세요.
 #ifndef AST_H
 #define AST_H    
+
+typedef struct Node Node;
+
                             // 함수 지정의 시작점입니다.
-char* user_input(void);     // add.c 파일 내부에 존재하는 함수입니다.
-char* do_different(const char*);
-void print_result(const char*);
-void release_memory(void); 
+char* user_input(void);
+Node* parse_expr(const char* input_expr);
+Node* diff_expr(const Node* input_expr);
+Node* simplify_expr(Node* input_expr);
+void print_result(const Node* root);
+void release_memory(Node* root); 
 
 #endif                      // 함수 지정의 마지막 지점입니다.

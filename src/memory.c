@@ -2,7 +2,7 @@
 
 #include "ast.h"
 
-void release_memory(void)
+void release_memory(Node* root)
 {
     
 }

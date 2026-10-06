@@ -3,7 +3,7 @@
 #include "ast.h"
 #include <stdio.h>
 
-void print_result(const char* diffed_result)
+void print_result(const Node* root)
 {
 
 }
