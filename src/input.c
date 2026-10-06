@@ -3,7 +3,7 @@
 #include "ast.h"
 #include <stdio.h>
 
-char* user_input(int agrc, char* argv[]) // cli에서 직접 입력 받을 수 있게 함
+char* user_input(int argc, char* argv[]) // cli에서 직접 입력 받을 수 있게 함
 {
     
 }
