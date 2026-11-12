@@ -68,14 +68,23 @@ export function GitHubSection() {
           <div className="typo-caption-strong text-[#1d1d1f] mb-[10px]">
             디렉터리 구조 (src/)
           </div>
-          <pre className="m-0 font-mono text-[13px] leading-[1.6] text-[#333333] overflow-x-auto">
+          <pre
+            tabIndex={0}
+            aria-label="FluCxor 프로젝트 디렉터리 구조"
+            className="m-0 font-mono text-[13px] leading-[1.6] text-[#333333] overflow-x-auto focus:outline-none focus:ring-1 focus:ring-[#0066cc]/40 rounded-[5px]"
+          >
 {`FluCxor/
 ├─ src/
-│  ├─ ast.h      # 공용 함수 및 AST 헤더 규격
-│  ├─ main.c     # CLI 엔트리포인트
-│  └─ add.c      # 모듈 분리 컴파일 테스트
-├─ web/          # Vite + React + WASM 데모
-└─ LICENSE       # GNU GPL v3.0`}
+│  ├─ ast.h        # AST 구조체 및 공용 함수 프로토타입
+│  ├─ main.c       # CLI 엔트리포인트 및 파이프라인 오케스트레이션
+│  ├─ input.c      # 명령줄 인자(argv) 및 표준 입력(stdin) 처리
+│  ├─ parse.c      # 토큰 분석(Lexer) 및 션팅-야드 AST 파서
+│  ├─ diff.c       # 기호 미분 규칙 재귀 트리 변환
+│  ├─ simplify.c   # 상수 폴딩 및 수식 단순화 정리
+│  ├─ print.c      # 중위 표기식(Infix) 수식 포맷 출력
+│  └─ memory.c     # AST 동적 노드 메모리 해제
+├─ web/            # Vite + React 19 + WebAssembly 웹 인터페이스
+└─ LICENSE         # GNU GPL v3.0`}
           </pre>
         </div>
       </Modal>

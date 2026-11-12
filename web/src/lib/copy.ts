@@ -157,14 +157,15 @@ export const copy: Record<Locale, SiteCopy> = {
       title: '직접 실행해보세요',
       subtitle:
         'Emscripten으로 컴파일한 C 바이너리(flucxor.wasm)가 브라우저에서 바로 구동됩니다.',
-      runButton: 'Run (main.c)',
+      runButton: 'Run (2x^3 + 7 + sin(3x))',
       clearButton: '초기화',
       statusReady: 'WASM Ready',
       statusLoading: 'WASM Loading...',
       statusError: 'WASM Load Error',
       notice:
-        '현재 src/main.c 및 src/add.c 더미 모듈이 연결되어 있습니다. 미분 엔진 모듈이 추가되면 동일한 파이프라인으로 즉시 실행됩니다.',
-      sourceFiles: 'src/main.c · src/add.c · src/ast.h',
+        'C99 5단계 기호 미분 파이프라인(Lex/Parse → AST → Diff → Simplify → Print)이 WebAssembly(flucxor.wasm)로 컴파일되어 브라우저에서 직접 구동됩니다.',
+      sourceFiles:
+        'src/ast.h · main.c · input.c · parse.c · diff.c · simplify.c · print.c · memory.c',
     },
     techStack: {
       title: '기술 스택',

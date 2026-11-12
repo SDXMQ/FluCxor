@@ -1,0 +1,545 @@
+{
+  "timestamp": "2026-11-11T05:40:53.022Z",
+  "nestedSummary": {
+    "total": 25,
+    "passed": 25,
+    "crashes": 0
+  },
+  "malformedSummary": {
+    "total": 35,
+    "graceful": 35,
+    "crashes": 0
+  },
+  "whitespaceSummary": {
+    "total": 6,
+    "graceful": 6,
+    "crashes": 0
+  },
+  "stabilitySummary": {
+    "iterations": 140,
+    "passed": true,
+    "errorCount": 0,
+    "heapDeltaMb": "-0.70"
+  },
+  "details": {
+    "nested": [
+      {
+        "test": "Left-nested depth 1 (len=7)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 2 (len=13)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 5 (len=31)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 10 (len=61)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 20 (len=121)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 50 (len=301)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 100 (len=601)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 200 (len=1201)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Left-nested depth 300 (len=1801)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      },
+      {
+        "test": "Left-nested depth 500 (len=3001)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      },
+      {
+        "test": "Right-nested depth 10",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Right-nested depth 50",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Right-nested depth 100",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Right-nested depth 200",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Nested functions depth 3",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "cos(cos(sin(x))) * -sin(sin(x)) * cos(x)"
+      },
+      {
+        "test": "Nested functions depth 5",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "cos(cos(sin(cos(sin(x))))) * -sin(sin(cos(sin(x)))) * cos(co"
+      },
+      {
+        "test": "Nested functions depth 10",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "-sin(sin(cos(sin(cos(sin(cos(sin(cos(sin(x)))))))))) * cos(c"
+      },
+      {
+        "test": "Nested functions depth 20",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "-sin(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos"
+      },
+      {
+        "test": "Nested functions depth 50",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "-sin(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos(sin(cos"
+      },
+      {
+        "test": "Parens-only depth 10",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Parens-only depth 50",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Parens-only depth 100",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Parens-only depth 200",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Parens-only depth 400",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "1"
+      },
+      {
+        "test": "Token buffer overflow test (tokens > 1024)",
+        "pass": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      }
+    ],
+    "malformed": [
+      {
+        "expr": "2x++3",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "sin()",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "(x+1",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x+1)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "+",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "-",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "*",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "/",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "^",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "*x",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x*",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x / / 2",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "^3",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x^^2",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "sin",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "cos",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "ln",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "sin+cos",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "()",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "(())",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "sin(())",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "ln()",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "1/0",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "0",
+        "stderr": ""
+      },
+      {
+        "expr": "0/0",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "0",
+        "stderr": ""
+      },
+      {
+        "expr": "ln(-1)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "-0",
+        "stderr": ""
+      },
+      {
+        "expr": "ln(0)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "0",
+        "stderr": ""
+      },
+      {
+        "expr": "x @ 2",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x $ y",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "???",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x + &",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "1.2.3",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "..5",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "sin(x +)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "(sin(x)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      },
+      {
+        "expr": "x + 1) + 2",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다.",
+        "stderr": ""
+      }
+    ],
+    "whitespace": [
+      {
+        "desc": "empty string argv",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": ""
+      },
+      {
+        "desc": "single space",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      },
+      {
+        "desc": "multiple spaces",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      },
+      {
+        "desc": "tabs and newlines",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "Error: 수식을 해석하거나 미분할 수 없습니다."
+      },
+      {
+        "desc": "no argv (empty args)",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "=== FluCxor Differential Engine ===\n(종료하려면 'exit' 또는 'quit'을 입력하세요)\n\n>>> flucxor >>> flucxor"
+      },
+      {
+        "desc": "spaces with valid expr",
+        "graceful": true,
+        "crashed": false,
+        "exitStatus": 0,
+        "output": "6x^2 + 3cos(3x)"
+      }
+    ],
+    "stability": [
+      {
+        "iterations": 140,
+        "stabilityPassed": true,
+        "errors": [],
+        "initialHeapMb": "5.96",
+        "finalHeapMb": "5.26",
+        "deltaMb": "-0.70"
+      }
+    ],
+    "exitStatus": [
+      {
+        "cleanExitStatus": 0,
+        "errorExitStatus": 0
+      }
+    ]
+  }
+}

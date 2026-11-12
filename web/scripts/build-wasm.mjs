@@ -63,6 +63,7 @@ const args = [
   '-sFORCE_FILESYSTEM=1',
   '-sINVOKE_RUN=0',
   '-sEXIT_RUNTIME=1',
+  '-sSTACK_SIZE=1048576',
   '-sMODULARIZE=1',
   '-sEXPORT_ES6=1',
   '-sEXPORT_NAME=createFlucxor',

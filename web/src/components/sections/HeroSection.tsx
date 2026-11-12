@@ -44,10 +44,10 @@ export function HeroSection() {
           </a>
         </div>
 
-        {/* Product artifact preview resting on white canvas with the single Apple product shadow */}
+        {/* Product artifact preview resting on white canvas (receding UI chrome without shadow) */}
         <div
           onClick={() => setModalOpen(true)}
-          className="w-full max-w-[720px] mt-[48px] rounded-[18px] bg-[#1d1d1f] text-[#ffffff] shadow-product overflow-hidden text-left cursor-pointer"
+          className="w-full max-w-[720px] mt-[48px] rounded-[18px] bg-[#1d1d1f] text-[#ffffff] overflow-hidden text-left cursor-pointer"
         >
           <div className="flex items-center justify-between px-[20px] py-[12px] bg-[#252527] border-b border-white/[0.08]">
             <div className="flex items-center gap-[8px]">

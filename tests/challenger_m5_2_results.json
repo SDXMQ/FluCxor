@@ -1,0 +1,362 @@
+{
+  "timestamp": "2026-11-12T02:18:41.236Z",
+  "totalPassed": 41,
+  "totalFailed": 0,
+  "verdict": "APPROVE",
+  "results": {
+    "section1_mathFuzzing": [
+      {
+        "name": "DivByZero: constant 1/0 [1/0]",
+        "pass": true,
+        "details": {
+          "native": "0",
+          "wasm": "0"
+        }
+      },
+      {
+        "name": "DivByZero: x/0 division by zero [x/0]",
+        "pass": true,
+        "details": {
+          "native": "0",
+          "wasm": "0"
+        }
+      },
+      {
+        "name": "DivByZero: indeterminate 0/0 [0/0]",
+        "pass": true,
+        "details": {
+          "native": "0",
+          "wasm": "0"
+        }
+      },
+      {
+        "name": "DivByZero: transcendental / 0 [sin(x)/0]",
+        "pass": true,
+        "details": {
+          "native": "0",
+          "wasm": "0"
+        }
+      },
+      {
+        "name": "DivByZero: evaluated zero denominator 1/(1-1) [1/(1 - 1)]",
+        "pass": true,
+        "details": {
+          "native": "0",
+          "wasm": "0"
+        }
+      },
+      {
+        "name": "Pow & Negative Bases: negative constant base (-2)^x",
+        "pass": true,
+        "details": {
+          "native": "-2^x * ln(-2)",
+          "wasm": "-2^x * ln(-2)"
+        }
+      },
+      {
+        "name": "Pow & Negative Bases: negative integer exponent x^(-3)",
+        "pass": true,
+        "details": {
+          "native": "-3x^-4",
+          "wasm": "-3x^-4"
+        }
+      },
+      {
+        "name": "Pow & Negative Bases: fractional exponent (x^2 + 1)^0.5",
+        "pass": true,
+        "details": {
+          "native": "0.5(x^2 + 1)^-0.5 * 2x",
+          "wasm": "0.5(x^2 + 1)^-0.5 * 2x"
+        }
+      },
+      {
+        "name": "Pow & Negative Bases: rational power in parens x^(1/3)",
+        "pass": true,
+        "details": {
+          "native": "x^0.333333 * 0.333333 * 1 / x",
+          "wasm": "x^0.333333 * 0.333333 * 1 / x"
+        }
+      },
+      {
+        "name": "Pow & Negative Bases: transcendental with fractional exponent (sin(x))^0.5",
+        "pass": true,
+        "details": {
+          "native": "0.5sin(x)^-0.5 * cos(x)",
+          "wasm": "0.5sin(x)^-0.5 * cos(x)"
+        }
+      },
+      {
+        "name": "Numeric Boundary: billion coefficient 1000000000x^2",
+        "pass": true,
+        "details": {
+          "native": "2000000000x",
+          "wasm": "2000000000x"
+        }
+      },
+      {
+        "name": "Numeric Boundary: scientific notation 1e-10x",
+        "pass": true,
+        "details": {
+          "native": "1e-10",
+          "wasm": "1e-10"
+        }
+      },
+      {
+        "name": "Numeric Boundary: near double max exponent 1e300x",
+        "pass": true,
+        "details": {
+          "native": "1e+300",
+          "wasm": "1e+300"
+        }
+      },
+      {
+        "name": "Numeric Boundary: near double subnormal 1e-300x",
+        "pass": true,
+        "details": {
+          "native": "1e-300",
+          "wasm": "1e-300"
+        }
+      },
+      {
+        "name": "Numeric Boundary: quadrillion coefficient",
+        "pass": true,
+        "details": {
+          "native": "1e+15",
+          "wasm": "1e+15"
+        }
+      },
+      {
+        "name": "Chained Composition: triple transcendental ln(sin(cos(x)))",
+        "pass": true,
+        "details": {
+          "native": "1 / sin(cos(x)) * cos(cos(x)) * -sin(x)",
+          "wasm": "1 / sin(cos(x)) * cos(cos(x)) * -sin(x)"
+        }
+      },
+      {
+        "name": "Chained Composition: general power variable base x^x",
+        "pass": true,
+        "details": {
+          "native": "x^x * (ln(x) + x * 1 / x)",
+          "wasm": "x^x * (ln(x) + x * 1 / x)"
+        }
+      },
+      {
+        "name": "Chained Composition: nested sin(cos(ln(x)))",
+        "pass": true,
+        "details": {
+          "native": "cos(cos(ln(x))) * -sin(ln(x)) * 1 / x",
+          "wasm": "cos(cos(ln(x))) * -sin(ln(x)) * 1 / x"
+        }
+      },
+      {
+        "name": "Chained Composition: triple trig cos(sin(cos(x)))",
+        "pass": true,
+        "details": {
+          "native": "-sin(sin(cos(x))) * cos(cos(x)) * -sin(x)",
+          "wasm": "-sin(sin(cos(x))) * cos(cos(x)) * -sin(x)"
+        }
+      },
+      {
+        "name": "Chained Composition: double logarithm ln(ln(x))",
+        "pass": true,
+        "details": {
+          "native": "1 / ln(x) * 1 / x",
+          "wasm": "1 / ln(x) * 1 / x"
+        }
+      },
+      {
+        "name": "Chained Composition: nested power towers x^(x^2)",
+        "pass": true,
+        "details": {
+          "native": "x^(x^2) * (2x * ln(x) + x^2 * 1 / x)",
+          "wasm": "x^(x^2) * (2x * ln(x) + x^2 * 1 / x)"
+        }
+      }
+    ],
+    "section2_cliStdin": [
+      {
+        "name": "Quoted (\"2x^3 + 7 + sin(3x)\") vs Multi-Arg (2x^3 + 7 + sin(3x)) parity",
+        "pass": true,
+        "details": {
+          "quoted": "6x^2 + 3cos(3x)",
+          "unquoted": "6x^2 + 3cos(3x)"
+        }
+      },
+      {
+        "name": "Multi-Arg splits: polynomial and trig combinations",
+        "pass": true,
+        "details": {
+          "res1": "2x + 3",
+          "res2": "cos(x) - sin(x)"
+        }
+      },
+      {
+        "name": "Stdin 20-line continuous streaming in interactive mode",
+        "pass": true,
+        "details": {
+          "code": 0,
+          "hasDemo": true,
+          "hasCos": true,
+          "hasSin": true
+        }
+      },
+      {
+        "name": "Empty string argv: graceful no-op without crash",
+        "pass": true,
+        "details": {
+          "code": 0,
+          "stdout": ""
+        }
+      },
+      {
+        "name": "Whitespace-only argv: graceful error message without crash",
+        "pass": true,
+        "details": {
+          "code": 0,
+          "stdout": "Error: 수식을 해석하거나 미분할 수 없습니다."
+        }
+      },
+      {
+        "name": "Tabs and spaces argv: graceful error message without crash",
+        "pass": true,
+        "details": {
+          "code": 0,
+          "stdout": "Error: 수식을 해석하거나 미분할 수 없습니다."
+        }
+      },
+      {
+        "name": "Null byte in stdin: string safely terminated at null byte",
+        "pass": true,
+        "details": {
+          "code": 0
+        }
+      }
+    ],
+    "section3_concurrency": [
+      {
+        "name": "Native 50 Concurrent Processes (Duration: 382ms)",
+        "pass": true,
+        "details": {
+          "total": 50,
+          "durationMs": 382,
+          "allZeroExit": true,
+          "noStderr": true,
+          "demoAllMatch": true
+        }
+      },
+      {
+        "name": "WASM 50 Concurrent Instances (Duration: 50ms)",
+        "pass": true,
+        "details": {
+          "total": 50,
+          "durationMs": 50,
+          "allZeroExit": true,
+          "noCrash": true,
+          "demoAllMatch": true
+        }
+      }
+    ],
+    "section4_crossRuntimeParity": [
+      {
+        "name": "Parity on \"2x^3 + 7 + sin(3x)\"",
+        "pass": true,
+        "details": {
+          "native": "6x^2 + 3cos(3x)",
+          "wasm": "6x^2 + 3cos(3x)",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"x^2 + 3x + 5\"",
+        "pass": true,
+        "details": {
+          "native": "2x + 3",
+          "wasm": "2x + 3",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"sin(2x) * cos(3x)\"",
+        "pass": true,
+        "details": {
+          "native": "2cos(2x) * cos(3x) + sin(2x) * -3sin(3x)",
+          "wasm": "2cos(2x) * cos(3x) + sin(2x) * -3sin(3x)",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"ln(x^2 + 1)\"",
+        "pass": true,
+        "details": {
+          "native": "1 / (x^2 + 1) * 2x",
+          "wasm": "1 / (x^2 + 1) * 2x",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"1 / (x + 1)\"",
+        "pass": true,
+        "details": {
+          "native": "-1 / (x + 1)^2",
+          "wasm": "-1 / (x + 1)^2",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"(-2)^x\"",
+        "pass": true,
+        "details": {
+          "native": "-2^x * ln(-2)",
+          "wasm": "-2^x * ln(-2)",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"x^(-3)\"",
+        "pass": true,
+        "details": {
+          "native": "-3x^-4",
+          "wasm": "-3x^-4",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"(x^2 + 1)^0.5\"",
+        "pass": true,
+        "details": {
+          "native": "0.5(x^2 + 1)^-0.5 * 2x",
+          "wasm": "0.5(x^2 + 1)^-0.5 * 2x",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"1000000000x^2\"",
+        "pass": true,
+        "details": {
+          "native": "2000000000x",
+          "wasm": "2000000000x",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"ln(sin(cos(x)))\"",
+        "pass": true,
+        "details": {
+          "native": "1 / sin(cos(x)) * cos(cos(x)) * -sin(x)",
+          "wasm": "1 / sin(cos(x)) * cos(cos(x)) * -sin(x)",
+          "match": true
+        }
+      },
+      {
+        "name": "Parity on \"x^x\"",
+        "pass": true,
+        "details": {
+          "native": "x^x * (ln(x) + x * 1 / x)",
+          "wasm": "x^x * (ln(x) + x * 1 / x)",
+          "match": true
+        }
+      }
+    ]
+  }
+}

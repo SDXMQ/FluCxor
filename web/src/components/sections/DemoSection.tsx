@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Modal, PlusTriggerButton } from '@/components/ui/modal';
 import { copy } from '@/lib/copy';
 
+const DEMO_EXPR = '2x^3 + 7 + sin(3x)';
+
 export function DemoSection() {
   const t = copy.ko.demo;
   const { init, run, resetQueue, ready, error } = useWasm();
@@ -17,7 +19,7 @@ export function DemoSection() {
   const printBanner = useCallback((write: (text: string) => void) => {
     write('\x1b[38;2;41;151;255mFluCxor WebAssembly CLI Environment\x1b[0m\r\n');
     write(
-      '\x1b[38;2;122;122;122mCompiled with Emscripten (src/main.c, src/add.c)\x1b[0m\r\n\r\n'
+      '\x1b[38;2;122;122;122mCompiled with Emscripten (5-Stage Symbolic Differentiation Pipeline, 8 C files)\x1b[0m\r\n\r\n'
     );
   }, []);
 
@@ -60,8 +62,12 @@ export function DemoSection() {
 
   const handleRun = useCallback(() => {
     void run({
+      args: [DEMO_EXPR],
+      stdin: DEMO_EXPR,
       onBeforeRun: () => {
-        writeRef.current?.('\r\n\x1b[38;2;41;151;255m$ ./flucxor\x1b[0m\r\n');
+        writeRef.current?.(
+          `\r\n\x1b[38;2;41;151;255m$ ./flucxor "${DEMO_EXPR}"\x1b[0m\r\n`
+        );
       },
     });
   }, [run]);
@@ -76,35 +82,68 @@ export function DemoSection() {
         return;
       }
 
-      if (trimmed === 'help') {
+      if (
+        trimmed === 'help' ||
+        trimmed === '--help' ||
+        trimmed === '-h' ||
+        /^(\.\/)?flucxor\s+(--help|-h|help)$/.test(trimmed)
+      ) {
         writeRef.current?.(
           '\x1b[38;2;204;204;204m사용 가능한 명령어:\x1b[0m\r\n' +
-            '  \x1b[38;2;41;151;255mflucxor [수식]\x1b[0m   C WebAssembly 바이너리 실행 (argv 및 stdin 전달)\r\n' +
+            '  \x1b[38;2;41;151;255mflucxor [수식]\x1b[0m   C WebAssembly 바이너리 실행 (예: flucxor 2x^3 + 7 + sin(3x))\r\n' +
             '  \x1b[38;2;41;151;255m./flucxor [수식]\x1b[0m C WebAssembly 바이너리 실행\r\n' +
-            '  \x1b[38;2;41;151;255mclear\x1b[0m            터미널 화면 초기화\r\n'
+            '  \x1b[38;2;41;151;255m[수식]\x1b[0m           접두사 없이 수식 직접 입력 실행\r\n' +
+            '  \x1b[38;2;41;151;255mhelp, --help, -h\x1b[0m 도움말 출력\r\n' +
+            '  \x1b[38;2;41;151;255mclear, cls\x1b[0m       터미널 화면 초기화\r\n'
         );
+        return;
+      }
+
+      if (trimmed === 'flucxor' || trimmed === './flucxor') {
+        writeRef.current?.(
+          '\x1b[38;2;204;204;204m사용법:\x1b[0m \x1b[38;2;41;151;255mflucxor <수식>\x1b[0m\r\n' +
+            '  \x1b[38;2;122;122;122m예시: flucxor 2x^3 + 7 + sin(3x)\x1b[0m\r\n' +
+            '  \x1b[38;2;122;122;122m도움말 확인: help 또는 flucxor --help\x1b[0m\r\n'
+        );
+        return;
+      }
+
+      if (trimmed === 'run') {
+        handleRun();
         return;
       }
 
       let expr = trimmed;
       if (/^(\.\/)?flucxor(\s+|$)/.test(trimmed)) {
         expr = trimmed.replace(/^(\.\/)?flucxor\s*/, '');
-      } else if (trimmed === 'run') {
-        expr = '';
       }
 
-      const args = expr ? expr.split(/\s+/).filter(Boolean) : [];
-      const displayCmd = expr ? `$ ./flucxor ${expr}` : '$ ./flucxor';
+      // 셸 스타일의 감싸는 따옴표 제거 (따옴표로 인한 C 파서 오류 방지)
+      if (
+        (expr.startsWith('"') && expr.endsWith('"')) ||
+        (expr.startsWith("'") && expr.endsWith("'"))
+      ) {
+        expr = expr.slice(1, -1).trim();
+      }
+
+      if (!expr) {
+        writeRef.current?.(
+          '\x1b[38;2;204;204;204m사용법:\x1b[0m \x1b[38;2;41;151;255mflucxor <수식>\x1b[0m\r\n'
+        );
+        return;
+      }
+
+      const displayCmd = `$ ./flucxor "${expr}"`;
 
       void run({
-        args,
-        stdin: expr || undefined,
+        args: [expr],
+        stdin: expr,
         onBeforeRun: () => {
           writeRef.current?.(`\x1b[38;2;41;151;255m${displayCmd}\x1b[0m\r\n`);
         },
       });
     },
-    [handleClear, run]
+    [handleClear, handleRun, run]
   );
 
   return (
@@ -128,7 +167,7 @@ export function DemoSection() {
             </div>
           </div>
 
-          <div className="mt-[24px] rounded-[18px] overflow-hidden bg-[#1d1d1f] shadow-product border border-black/[0.08]">
+          <div className="mt-[24px] rounded-[18px] overflow-hidden bg-[#1d1d1f] border border-black/[0.08]">
             {/* Terminal Top Bar */}
             <div className="flex items-center justify-between px-[20px] py-[12px] bg-[#252527] border-b border-white/[0.08]">
               <div className="flex items-center gap-[10px]">

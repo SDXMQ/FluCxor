@@ -57,3 +57,45 @@ dkms.conf
 .vscode/tasks.json
 web/DESIGN-apple.md
 FluCxor - MasterPlan.pdf
+/.agents
+DESIGN.md
+
+# Local build outputs (keep build/.gitkeep)
+/build/*
+!/build/.gitkeep
+a.out.js
+a.out.wasm
+
+# Web / Node / Vite / TypeScript / Test outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+*.local
+.env
+.env.*
+!.env.example
+coverage/
+test-results/
+playwright-report/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# OS & Temporary / Log files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+*.tmp
+*.swp
+*~
+
+# Local AI agent directories
+.claude/
+.cursor/
+.gemini/

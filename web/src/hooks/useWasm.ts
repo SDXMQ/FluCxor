@@ -30,6 +30,21 @@ export interface RunWasmOptions {
   onBeforeRun?: () => void;
 }
 
+export interface ExitStatusLike {
+  name?: string;
+  status?: number;
+  message?: string;
+}
+
+export function isExitStatus(err: unknown): err is ExitStatusLike {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    (('status' in err && typeof (err as { status: unknown }).status === 'number') ||
+      ('name' in err && (err as { name: unknown }).name === 'ExitStatus'))
+  );
+}
+
 function resolvePublicUrl(relativePath: string): string {
   const base = import.meta.env.BASE_URL || './';
   let docUrl = document.baseURI;
@@ -52,7 +67,7 @@ export function useWasm() {
   const compiledWasmRef = useRef<WebAssembly.Module | null>(null);
   const moduleRef = useRef<FlucxorModule | null>(null);
   const onStdoutRef = useRef<((text: string) => void) | null>(null);
-  const runQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const runQueueRef = useRef<Promise<unknown>>(Promise.resolve());
   const genRef = useRef(0);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -176,11 +191,20 @@ export function useWasm() {
 
           options?.onBeforeRun?.();
           instance.callMain(args);
-
-          if (enqueueGen === genRef.current) {
-            moduleRef.current = await createInstance();
-          }
         } catch (err) {
+          if (isExitStatus(err)) {
+            if (err.status === 0) {
+              // Clean exit from Emscripten runtime (exit(0) / return 0)
+              return;
+            }
+            const message =
+              err.message || `Process terminated with exit(${err.status})`;
+            onStdoutRef.current?.(
+              `\x1b[31m[Execution Error] ${message}\x1b[0m\r\n`
+            );
+            return;
+          }
+
           const message =
             err instanceof Error
               ? err.message
@@ -188,6 +212,14 @@ export function useWasm() {
           onStdoutRef.current?.(
             `\x1b[31m[Execution Error] ${message}\x1b[0m\r\n`
           );
+        } finally {
+          if (enqueueGen === genRef.current) {
+            try {
+              moduleRef.current = await createInstance();
+            } catch {
+              // Silently handle pre-warm failure; next run will create instance on demand
+            }
+          }
         }
       });
 
