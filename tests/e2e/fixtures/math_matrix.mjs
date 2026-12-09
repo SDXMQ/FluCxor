@@ -101,6 +101,7 @@ export const TIER2_BOUNDARY_CASES = [
   { id: 'T2-C5-04', tier: 2, category: 'Zero Constants', input: '0 * x^2', mode: 'argv', expectedOutput: '0', exitCode: 0 },
   { id: 'T2-C5-05', tier: 2, category: 'Zero Constants', input: 'x * 0', mode: 'argv', expectedOutput: '0', exitCode: 0 },
   { id: 'T2-C5-06', tier: 2, category: 'Zero Constants', input: '0 / (x + 1)', mode: 'argv', expectedOutput: '0', exitCode: 0 },
+  { id: 'T2-C5-07', tier: 2, category: 'Zero Constants', input: 'ln(-1)', mode: 'argv', expectedOutput: '0', exitCode: 0 },
 
   // Category 6: Negatives & Unary Minus
   { id: 'T2-C6-01', tier: 2, category: 'Negatives & Unary', input: '-x', mode: 'argv', expectedOutput: '-1', exitCode: 0 },

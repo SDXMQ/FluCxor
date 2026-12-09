@@ -72,6 +72,8 @@ static int can_omit_mul_symbol(const Node* left, const Node* right)
 // 5-4. 숫자를 깔끔하게 출력하는 함수 (정수는 소수점 없이, 실수는 유효숫자만 출력)
 static void print_number_node(double value)
 {
+    if (value == 0.0) value = 0.0; // 음수 0(-0)을 0으로 맞춤 (예: -1 * 0 -> "-0" 방지)
+
     if (floor(value) == value && fabs(value) < 1e14) {
         printf("%.0f", value);
     } else {

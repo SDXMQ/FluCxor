@@ -166,8 +166,8 @@ async function runBattery() {
     child.stdout.on('data', d => { stdout += d; });
     const exitCode = await new Promise(r => child.on('close', r));
     if (exitCode !== 1) throw new Error(`Expected exit code 1, got ${exitCode}`);
-    if (!stdout.includes('Total: 124 tests | Passed: 0 | Failed: 124')) {
-      throw new Error(`Without --bail expected 124 tests evaluated, got:\n${stdout}`);
+    if (!stdout.includes('Total: 125 tests | Passed: 0 | Failed: 125')) {
+      throw new Error(`Without --bail expected 125 tests evaluated, got:\n${stdout}`);
     }
   });
 
