@@ -54,6 +54,10 @@ static int can_omit_mul_symbol(const Node* left, const Node* right)
 {
     if (!left || !right) return 0;
     if (left->type == NODE_NUM) {
+        // 밑이 숫자인 거듭제곱은 생략하면 숫자가 붙어버림 (예: 2 * 3^x -> 23^x)
+        if (right->type == NODE_POW && right->left && right->left->type == NODE_NUM) {
+            return 0;
+        }
         if (right->type == NODE_VAR ||
             right->type == NODE_POW ||
             right->type == NODE_SIN ||

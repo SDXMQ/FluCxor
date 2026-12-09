@@ -150,7 +150,8 @@ export const TIER3_CROSS_FEATURE = [
   { id: 'T3-19', tier: 3, pair: 'Chain Rule Comb', input: 'ln(x^2 + 3x + 1)', mode: 'argv', expectedOutput: '1 / (x^2 + 3x + 1) * (2x + 3)', exitCode: 0 },
   { id: 'T3-20', tier: 3, pair: 'Chain Rule Comb', input: 'cos(sin(2x))', mode: 'argv', expectedOutput: '-sin(sin(2x)) * 2cos(2x)', exitCode: 0 },
   { id: 'T3-21', tier: 3, pair: 'Chain Rule Comb', input: 'sin(2x + 3)^2', mode: 'argv', expectedOutput: '2sin(2x + 3) * 2cos(2x + 3)', exitCode: 0 },
-  { id: 'T3-22', tier: 3, pair: 'Exponential', input: '2^x', mode: 'argv', expectedOutput: '2^x * ln(2)', exitCode: 0 }
+  { id: 'T3-22', tier: 3, pair: 'Exponential', input: '2^x', mode: 'argv', expectedOutput: '2^x * ln(2)', exitCode: 0 },
+  { id: 'T3-23', tier: 3, pair: 'Exponential', input: '2x*3^x', mode: 'argv', expectedOutput: '2 * 3^x + 2x * 3^x * ln(3)', exitCode: 0 }
 ];
 
 export const TIER4_APPLICATION_SCENARIOS = [
