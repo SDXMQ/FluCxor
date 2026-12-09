@@ -111,6 +111,7 @@ export const TIER2_BOUNDARY_CASES = [
   { id: 'T2-C6-06', tier: 2, category: 'Negatives & Unary', input: '-2x^3', mode: 'argv', expectedOutput: '-6x^2', exitCode: 0 },
   { id: 'T2-C6-07', tier: 2, category: 'Negatives & Unary', input: '-(x^2)', mode: 'argv', expectedOutput: '-2x', exitCode: 0 },
   { id: 'T2-C6-08', tier: 2, category: 'Negatives & Unary', input: '-ln(x)', mode: 'argv', expectedOutput: '-1 / x', exitCode: 0 },
+  { id: 'T2-C6-09', tier: 2, category: 'Negatives & Unary', input: '-x^2', mode: 'argv', expectedOutput: '-2x', exitCode: 0 },
 
   // Category 7: Invalid Syntax & Error Robustness
   { id: 'T2-C7-01', tier: 2, category: 'Invalid Syntax', input: 'sin(', mode: 'argv', expectedOutput: 'Error: 수식을 해석하거나 미분할 수 없습니다.', exitCode: 0 },

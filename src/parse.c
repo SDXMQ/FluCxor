@@ -202,7 +202,7 @@ static int insert_implicit_mul(const Token raw[], int raw_count, Token out[], in
 // 2-7. [2단계: Precedence] 각 연산자 및 함수의 우선순위를 숫자로 반환하는 함수
 static int get_token_precedence(Token t)
 {
-    if (t.kind == TOK_NEG) return 5;
+    if (t.kind == TOK_NEG) return 4; // 단항 마이너스: -x^2 = -(x^2) 이 되도록 ^와 같은 순위(우결합)
     if (t.kind == TOK_NODE) {
         switch (t.node_type) {
             case NODE_SIN:
@@ -289,7 +289,13 @@ static int convert_to_postfix(const Token infix[], int count, Token postfix[], i
                 postfix[post_count++] = op_stack[--op_top];
             }
         }
-        // 일반 연산자(+, -, *, /, ^) 및 단항 마이너스 처리
+        // 단항 마이너스는 앞에 붙는 연산자이므로 스택을 비우지 않고 바로 push (예: 2^-x, sin -x)
+        else if (t.kind == TOK_NEG) {
+            if (op_top < MAX_TOKENS) {
+                op_stack[op_top++] = t;
+            }
+        }
+        // 일반 연산자(+, -, *, /, ^) 처리
         else {
             int p1 = get_token_precedence(t);
             int right_assoc = is_right_associative(t);
